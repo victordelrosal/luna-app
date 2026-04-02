@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNA — Your Voice in the Market</title>
+  <meta name="description" content="Voice-first commerce platform for visually impaired artisanal vendors in Guatemala. Built for independence.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1B5E35;
+      --green-mid:   #2D8A54;
+      --green-pale:  #E6F4EC;
+      --gold:        #E8A820;
+      --gold-light:  #F5C842;
+      --dark:        #0F2417;
+      --cream:       #FAF8F5;
+      --white:       #FFFFFF;
+      --text:        #1A1A1A;
+      --text-mid:    #4A4A4A;
+      --text-light:  #7A7A7A;
+      --shadow-sm:   0 2px 12px rgba(15,36,23,0.10);
+      --shadow-md:   0 6px 32px rgba(15,36,23,0.14);
+      --shadow-lg:   0 16px 64px rgba(15,36,23,0.20);
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   24px;
+      --radius-xl:   40px;
+      --font:        'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease:        cubic-bezier(0.25, 0.1, 0.25, 1);
+      --spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(15,36,23,0.75);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(232,168,32,0.15);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 32px; height: 32px;
+    }
+    .nav-logo-text {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+      color: var(--white);
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.2px;
+      transition: color 0.2s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark);
+      padding: 10px 22px; border-radius: 9999px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease);
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,168,32,0.45); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(15,36,23,0.92) 0%, rgba(27,94,53,0.78) 50%, rgba(15,36,23,0.88) 100%),
+        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      transform: scale(1.02);
+      transition: transform 8s ease-out;
+    }
+    #hero:hover .hero-bg { transform: scale(1.0); }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 800px; margin: 0 auto; padding: 120px 40px 80px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,168,32,0.18); border: 1px solid rgba(232,168,32,0.4);
+      border-radius: 9999px; padding: 8px 18px;
+      font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 32px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(0.8); }
+    }
+    .hero-h1 {
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 900; letter-spacing: -3px; line-height: 1.0;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .hero-h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px); font-weight: 400;
+      color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 48px;
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: 16px 36px; border-radius: 9999px;
+      font-size: 16px; font-weight: 700; text-decoration: none;
+      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--ease);
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,168,32,0.5); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: var(--white);
+      padding: 16px 36px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.25);
+      font-size: 16px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s var(--ease), transform 0.2s var(--spring);
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.20); transform: translateY(-1px); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── STAT STRIP ── */
+    #stats {
+      background: var(--green);
+      padding: 0;
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: 1200px; margin: 0 auto;
+    }
+    .stat-item {
+      padding: 40px 32px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: clamp(36px, 4vw, 52px); font-weight: 900; letter-spacing: -2px;
+      color: var(--gold); line-height: 1;
+      display: block; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.3px;
+      color: rgba(255,255,255,0.65); line-height: 1.4;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 40px; }
+    .section-eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 16px;
+    }
+    .section-h2 {
+      font-size: clamp(36px, 4.5vw, 58px); font-weight: 800;
+      letter-spacing: -2px; line-height: 1.1;
+      color: var(--dark); margin-bottom: 20px;
+    }
+    .section-h2 em { color: var(--green); font-style: normal; }
+    .section-body {
+      font-size: 18px; font-weight: 400; color: var(--text-mid);
+      line-height: 1.65; max-width: 500px;
+    }
+
+    /* ── PROBLEM ── */
+    #problem {
+      background: var(--cream);
+      padding-top: 80px; padding-bottom: 80px;
+    }
+    .problem-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .problem-photo {
+      border-radius: var(--radius-lg); overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .problem-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+    .problem-photo:hover img { transform: scale(1.04); }
+    .problem-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom right, transparent 50%, rgba(15,36,23,0.4));
+    }
+    .problem-text { padding: 20px 0; }
+    .problem-list {
+      margin-top: 32px; display: flex; flex-direction: column; gap: 20px;
+      list-style: none;
+    }
+    .problem-list li {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px 24px;
+      background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease);
+    }
+    .problem-list li:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+    .problem-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--green-pale); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .problem-li-text strong {
+      display: block; font-size: 15px; font-weight: 700;
+      color: var(--dark); margin-bottom: 4px;
+    }
+    .problem-li-text span {
+      font-size: 13px; color: var(--text-light); line-height: 1.5;
+    }
+
+    /* ── SOLUTION ── */
+    #solution {
+      background: var(--dark);
+      padding-top: 100px; padding-bottom: 100px;
+    }
+    #solution .section-eyebrow { color: var(--gold); }
+    #solution .section-h2 { color: var(--white); }
+    #solution .section-h2 em { color: var(--gold); }
+    #solution .section-body { color: rgba(255,255,255,0.65); }
+    .solution-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .solution-features {
+      display: flex; flex-direction: column; gap: 24px; margin-top: 40px;
+    }
+    .feature-card {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 24px 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .feature-card:hover {
+      background: rgba(232,168,32,0.08);
+      border-color: rgba(232,168,32,0.25);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(232,168,32,0.15); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .feature-title {
+      font-size: 16px; font-weight: 700; color: var(--white);
+      margin-bottom: 6px;
+    }
+    .feature-desc {
+      font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.55;
+    }
+
+    /* PHONE MOCKUP */
+    .phone-mockup-wrap {
+      display: flex; justify-content: center; align-items: center;
+      padding: 40px 0;
+    }
+    .phone-mockup {
+      width: 280px; height: 560px;
+      background: #0a0a0a;
+      border-radius: 44px;
+      border: 3px solid rgba(255,255,255,0.12);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.04),
+                  0 40px 80px rgba(0,0,0,0.6),
+                  inset 0 1px 0 rgba(255,255,255,0.06);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .phone-notch {
+      width: 100px; height: 28px;
+      background: #0a0a0a;
+      border-radius: 0 0 20px 20px;
+      margin: 0 auto; position: relative; z-index: 2;
+      border-left: 2px solid rgba(255,255,255,0.06);
+      border-right: 2px solid rgba(255,255,255,0.06);
+      border-bottom: 2px solid rgba(255,255,255,0.06);
+    }
+    .phone-screen {
+      flex: 1; padding: 20px 20px 28px;
+      background: linear-gradient(160deg, #0F2417 0%, #1B5E35 100%);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .phone-status {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5);
+    }
+    .phone-luna-logo {
+      text-align: center; padding: 12px 0;
+    }
+    .phone-luna-logo .moon { font-size: 28px; display: block; }
+    .phone-luna-logo .name {
+      font-size: 18px; font-weight: 800; color: var(--gold); letter-spacing: -0.5px;
+    }
+    .phone-wave {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 3px; height: 48px; padding: 0 24px;
+    }
+    .wave-bar {
+      width: 4px; background: var(--gold); border-radius: 2px;
+      animation: waveBounce 1.2s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { height: 32px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { height: 44px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { height: 36px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { height: 28px; animation-delay: 0.25s; }
+    .wave-bar:nth-child(6) { height: 40px; animation-delay: 0.05s; }
+    .wave-bar:nth-child(7) { height: 24px; animation-delay: 0.3s; }
+    .wave-bar:nth-child(8) { height: 36px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(9) { height: 16px; animation-delay: 0.2s; }
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+      50%       { transform: scaleY(1);   opacity: 1;   }
+    }
+    .phone-transcript {
+      background: rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 14px; font-size: 12px; color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .phone-transcript .user { color: var(--gold-light); font-weight: 600; }
+    .phone-transcript .luna { color: rgba(255,255,255,0.85); }
+    .phone-stat-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .phone-stat {
+      background: rgba(255,255,255,0.07); border-radius: 10px;
+      padding: 12px; text-align: center;
+    }
+    .phone-stat-val { font-size: 18px; font-weight: 800; color: var(--gold); letter-spacing: -0.5px; }
+    .phone-stat-lbl { font-size: 10px; color: rgba(255,255,255,0.45); font-weight: 500; }
+    .phone-home {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: var(--cream);
+      text-align: center;
+    }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .how-intro { max-width: 600px; margin: 0 auto 64px; }
+    .how-intro .section-body { margin: 0 auto; text-align: center; }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      position: relative;
+    }
+    .how-steps::before {
+      content: '';
+      position: absolute; top: 60px; left: 16.67%; right: 16.67%;
+      height: 1px; background: linear-gradient(to right, transparent, var(--green), transparent);
+    }
+    .how-step {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 40px 32px;
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease);
+    }
+    .how-step:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .how-step-num {
+      width: 56px; height: 56px;
+      background: var(--green); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: var(--white);
+      margin-bottom: 24px; position: relative; z-index: 1;
+      box-shadow: 0 4px 16px rgba(27,94,53,0.4);
+    }
+    .how-step-icon { font-size: 32px; margin-bottom: 16px; }
+    .how-step-title {
+      font-size: 19px; font-weight: 700; color: var(--dark);
+      margin-bottom: 12px; letter-spacing: -0.3px;
+    }
+    .how-step-desc {
+      font-size: 15px; color: var(--text-light); line-height: 1.6; text-align: center;
+    }
+
+    /* ── GUIDE DOG SECTION ── */
+    #guide {
+      background: var(--white);
+      padding: 0;
+    }
+    .guide-inner {
+      max-width: 100%; display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .guide-photo {
+      position: relative; overflow: hidden;
+    }
+    .guide-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .guide-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--white));
+    }
+    .guide-text {
+      padding: 80px 80px 80px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .guide-quote {
+      font-size: clamp(22px, 2.5vw, 30px); font-weight: 700;
+      color: var(--dark); line-height: 1.4; letter-spacing: -0.5px;
+      font-style: italic; margin-bottom: 24px;
+    }
+    .guide-quote::before { content: '\201C'; color: var(--gold); font-size: 1.5em; line-height: 0; vertical-align: -0.4em; }
+    .guide-attribution {
+      font-size: 14px; font-weight: 600; color: var(--green);
+    }
+    .guide-attribution span { color: var(--text-light); font-weight: 400; }
+
+    /* ── IMPACT NUMBERS ── */
+    #impact {
+      background: var(--green);
+      text-align: center;
+    }
+    #impact .section-eyebrow { color: rgba(255,255,255,0.5); }
+    #impact .section-h2 { color: var(--white); }
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+      max-width: 900px; margin: 56px auto 0;
+    }
+    .impact-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg); padding: 40px 32px;
+      transition: background 0.2s var(--ease);
+    }
+    .impact-card:hover { background: rgba(255,255,255,0.13); }
+    .impact-num {
+      font-size: clamp(48px, 5vw, 72px); font-weight: 900;
+      color: var(--gold); letter-spacing: -3px; line-height: 1;
+      margin-bottom: 12px; display: block;
+    }
+    .impact-label {
+      font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.5;
+    }
+
+    /* ── LANGUAGES ── */
+    #languages {
+      background: var(--cream);
+      text-align: center;
+    }
+    .lang-inner { max-width: 800px; margin: 0 auto; }
+    .lang-chips {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .lang-chip {
+      padding: 12px 24px;
+      background: var(--white); border: 2px solid var(--green-pale);
+      border-radius: 9999px; font-size: 15px; font-weight: 600;
+      color: var(--green);
+      transition: all 0.2s var(--spring);
+      cursor: default;
+    }
+    .lang-chip:hover {
+      background: var(--green); color: var(--white);
+      border-color: var(--green);
+      transform: translateY(-2px); box-shadow: var(--shadow-sm);
+    }
+    .lang-chip.active {
+      background: var(--green); color: var(--white);
+      border-color: var(--green);
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--dark);
+      text-align: center;
+    }
+    #cta .section-eyebrow { color: var(--gold); }
+    #cta .section-h2 { color: var(--white); max-width: 640px; margin: 0 auto 20px; }
+    .cta-sub {
+      font-size: 18px; color: rgba(255,255,255,0.6); margin-bottom: 48px; max-width: 500px; margin: 0 auto 48px;
+    }
+    .cta-form {
+      display: flex; gap: 12px; justify-content: center; max-width: 440px; margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .cta-input {
+      flex: 1; min-width: 220px;
+      padding: 16px 22px; border-radius: 9999px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07);
+      color: var(--white); font-size: 15px; font-family: var(--font);
+      outline: none;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.35); }
+    .cta-input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.10);
+    }
+    .cta-input:focus + .cta-submit { box-shadow: 0 0 0 3px rgba(232,168,32,0.25); }
+    .cta-submit {
+      padding: 16px 32px; border-radius: 9999px;
+      background: var(--gold); color: var(--dark);
+      font-size: 15px; font-weight: 700; border: none;
+      cursor: pointer; font-family: var(--font);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease);
+    }
+    .cta-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,168,32,0.5); }
+    .cta-partners {
+      margin-top: 64px; padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .cta-partners-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-bottom: 24px;
+    }
+    .partner-logos {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      align-items: center;
+    }
+    .partner-logo {
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      color: rgba(255,255,255,0.25);
+      padding: 8px 20px; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9999px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080F0B;
+      padding: 48px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-left {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .footer-logo { font-size: 17px; font-weight: 800; color: var(--white); letter-spacing: -0.3px; }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-links {
+      display: flex; gap: 24px; list-style: none;
+    }
+    .footer-links a {
+      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-32px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(32px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .problem-inner { grid-template-columns: 1fr; gap: 40px; }
+      .solution-inner { grid-template-columns: 1fr; }
+      .phone-mockup-wrap { order: -1; }
+      .how-steps { grid-template-columns: 1fr; }
+      .how-steps::before { display: none; }
+      .guide-inner { grid-template-columns: 1fr; }
+      .guide-photo { min-height: 280px; }
+      .guide-photo-overlay { background: linear-gradient(to bottom, transparent 50%, var(--white)); }
+      .guide-text { padding: 40px 24px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="16" r="9" fill="#E8A820"/>
+      <circle cx="18.5" cy="12.5" r="7.2" fill="#0F2417"/>
+    </svg>
+    <span class="nav-logo-text">LU<span>NA</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now in Pilot — Antigua, Guatemala
+    </div>
+    <h1 class="hero-h1">Your <em>Voice</em><br>in the Market.</h1>
+    <p class="hero-sub">LUNA is the first voice-first commerce platform built for visually impaired artisanal vendors in Guatemala. Speak to sell. Independently.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Join the Waitlist</a>
+      <a href="#solution" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="15000">0</span>
+      <span class="stat-label">Visually impaired<br>vendors in Guatemala</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <span class="stat-num">23%</span>
+      <span class="stat-label">Revenue lost to<br>inaccessible tools</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <span class="stat-num">0</span>
+      <span class="stat-label">POS solutions in<br>Mayan languages</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <span class="stat-num">Q340M</span>
+      <span class="stat-label">Annual informal<br>market transactions</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-photo reveal-left">
+      <img
+        src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=900&q=80"
+        alt="Artisanal market vendor in Guatemala"
+        onerror="this.parentElement.style.background='linear-gradient(135deg,#1B5E35,#0F2417)'; this.style.display='none';">
+      <div class="problem-photo-overlay"></div>
+    </div>
+    <div class="problem-text reveal-right">
+      <p class="section-eyebrow">The Problem</p>
+      <h2 class="section-h2">Excluded from the<br><em>digital economy</em></h2>
+      <p class="section-body">Guatemala's highland markets are economic lifelines for thousands. But the shift to digital payments has left an entire population behind — through no fault of their own.</p>
+      <ul class="problem-list">
+        <li>
+          <div class="problem-icon">📱</div>
+          <div class="problem-li-text">
+            <strong>Visual-only interfaces</strong>
+            <span>Every POS system — Square, Clip, iZettle — requires a screen. None offer voice control or tactile interaction.</span>
+          </div>
+        </li>
+        <li>
+          <div class="problem-icon">🗣️</div>
+          <div class="problem-li-text">
+            <strong>Zero Mayan language support</strong>
+            <span>40% of highland vendors speak K'iche', Kaqchikel, or Mam as their primary language. Existing tools offer none of these.</span>
+          </div>
+        </li>
+        <li>
+          <div class="problem-icon">💸</div>
+          <div class="problem-li-text">
+            <strong>Invisible revenue leakage</strong>
+            <span>Pricing errors, cash-handling fraud, and inability to process card payments cost vendors 23–35% of potential income annually.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-inner">
+    <div class="reveal-left">
+      <p class="section-eyebrow">The Solution</p>
+      <h2 class="section-h2">Meet <em>LUNA</em></h2>
+      <p class="section-body">A voice-first commerce companion. Speak your sale. Hear your balance. Accept any payment. No screen required — ever.</p>
+      <div class="solution-features">
+        <div class="feature-card">
+          <div class="feature-icon">🎙️</div>
+          <div>
+            <div class="feature-title">Voice Commerce</div>
+            <div class="feature-desc">"Vende dos aceites" — LUNA logs the transaction, updates inventory, and speaks the new total. All in your language.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">☀️</div>
+          <div>
+            <div class="feature-title">LUNA Tap — Solar NFC Terminal</div>
+            <div class="feature-desc">A tactile, solar-charging payment terminal. One raised button. Vibration confirms success. No screen. No power outlet needed.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div>
+            <div class="feature-title">Daily Audio Reports</div>
+            <div class="feature-desc">Every evening: "Today you sold 14 items for Q340. Your top seller was aceite de oliva." Your books, spoken to you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-mockup-wrap reveal-right">
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41 AM</span>
+            <span>🔋 87%</span>
+          </div>
+          <div class="phone-luna-logo">
+            <span class="moon">🌙</span>
+            <span class="name">LUNA</span>
+          </div>
+          <div class="phone-wave">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+          <div class="phone-transcript">
+            <div class="user">🧑 "Vende tres aceites"</div>
+            <div class="luna" style="margin-top:8px">🌙 Venta registrada. Q135. Quedan 11 unidades. ¿Algo más?</div>
+          </div>
+          <div class="phone-stat-row">
+            <div class="phone-stat">
+              <div class="phone-stat-val">Q340</div>
+              <div class="phone-stat-lbl">Hoy</div>
+            </div>
+            <div class="phone-stat">
+              <div class="phone-stat-val">14</div>
+              <div class="phone-stat-lbl">Ventas</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-home"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <div class="how-intro reveal">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-h2">Simple as<br><em>speaking</em></h2>
+      <p class="section-body">LUNA eliminates every visual dependency from the commerce workflow. Three steps. All voice. All accessible.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal" style="transition-delay:0.1s">
+        <div class="how-step-num">1</div>
+        <div class="how-step-icon">🎙️</div>
+        <h3 class="how-step-title">Wake &amp; Speak</h3>
+        <p class="how-step-desc">Say "Hola Luna" to wake. Then speak naturally in Spanish, K'iche', Kaqchikel, or Mam. LUNA understands your dialect.</p>
+      </div>
+      <div class="how-step reveal" style="transition-delay:0.2s">
+        <div class="how-step-num">2</div>
+        <div class="how-step-icon">📲</div>
+        <h3 class="how-step-title">Accept Any Payment</h3>
+        <p class="how-step-desc">Customer taps the LUNA Tap terminal with card, phone, or QR. One vibration means approved. Your money, instantly.</p>
+      </div>
+      <div class="how-step reveal" style="transition-delay:0.3s">
+        <div class="how-step-num">3</div>
+        <div class="how-step-icon">🌙</div>
+        <h3 class="how-step-title">Hear Your Day</h3>
+        <p class="how-step-desc">LUNA sends an audio summary each evening: sales totals, best sellers, and inventory alerts. No reading required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE DOG SECTION -->
+<section id="guide">
+  <div class="guide-inner">
+    <div class="guide-photo reveal-left">
+      <img
+        src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
+        alt="Guide dog assisting vendor at market"
+        onerror="this.parentElement.style.background='linear-gradient(135deg,#1B5E35,#2D8A54)'; this.style.display='none';">
+      <div class="guide-photo-overlay"></div>
+    </div>
+    <div class="guide-text reveal-right">
+      <p class="section-eyebrow">Built on a True Story</p>
+      <p class="guide-quote">In the volcanic highlands of Antigua, a blind artisan named Rosario sold her extraordinary olive oil to the sound of an accordion — her guide dog Paz nudging every customer closer. She never had the tools her talent deserved. LUNA was built for Rosario.</p>
+      <p class="guide-attribution">Rosario M., Sacatepéquez <span>— The story that started LUNA</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <p class="section-eyebrow reveal">Our Target Impact</p>
+  <h2 class="section-h2 reveal" style="color:white;transition-delay:0.1s">Numbers that<br>change lives</h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal" style="transition-delay:0.1s">
+      <span class="impact-num">+31%</span>
+      <span class="impact-label">Average revenue increase in pilot vendors</span>
+    </div>
+    <div class="impact-card reveal" style="transition-delay:0.2s">
+      <span class="impact-num">5,000</span>
+      <span class="impact-label">Vendors to be onboarded by Year 3</span>
+    </div>
+    <div class="impact-card reveal" style="transition-delay:0.3s">
+      <span class="impact-num">4</span>
+      <span class="impact-label">Languages: Spanish, K'iche', Kaqchikel, Mam</span>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="lang-inner">
+    <p class="section-eyebrow reveal">Language Inclusion</p>
+    <h2 class="section-h2 reveal" style="text-align:center;transition-delay:0.1s">Commerce in<br><em>your language</em></h2>
+    <p class="section-body reveal" style="margin:0 auto;text-align:center;transition-delay:0.2s">LUNA is the only commerce platform built with indigenous Mayan languages at its core — not as an afterthought.</p>
+    <div class="lang-chips">
+      <span class="lang-chip active">🇬🇹 Español</span>
+      <span class="lang-chip">K'iche'</span>
+      <span class="lang-chip">Kaqchikel</span>
+      <span class="lang-chip">Mam</span>
+      <span class="lang-chip" style="opacity:0.5; border-style:dashed;">+ Q'anjob'al (2026)</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="section-eyebrow reveal">Early Access</p>
+  <h2 class="section-h2 reveal" style="transition-delay:0.1s">Be part of<br>the first wave</h2>
+  <p class="cta-sub reveal" style="transition-delay:0.2s">We're onboarding our first 200 vendors and NGO partners. Join the waitlist today.</p>
+  <div class="cta-form reveal" style="transition-delay:0.3s">
+    <input type="email" class="cta-input" placeholder="your@email.com">
+    <button class="cta-submit" onclick="this.textContent='✓ You\'re in!'; this.style.background='#30D158'; this.style.color='white';">Get Early Access</button>
+  </div>
+  <div class="cta-partners reveal" style="transition-delay:0.4s">
+    <p class="cta-partners-label">Backed &amp; Supported By</p>
+    <div class="partner-logos">
+      <span class="partner-logo">FUNDEA Guatemala</span>
+      <span class="partner-logo">Academia de Lenguas Mayas</span>
+      <span class="partner-logo">CONADI</span>
+      <span class="partner-logo">Visanet GT</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+      <circle cx="14" cy="16" r="9" fill="#E8A820"/>
+      <circle cx="18.5" cy="12.5" r="7.2" fill="#080F0B"/>
+    </svg>
+    <span class="footer-logo">LU<span>NA</span></span>
+    <span class="footer-copy">&nbsp;· Commerce without barriers · Guatemala, 2026</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Partners</a></li>
+    <li><a href="deck.html">Investor Deck</a></li>
+    <li><a href="mailto:hola@luna.gt">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Intersection Observer for scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Animated counter
+  function animateCounter(el, target, duration = 1800) {
+    const start = performance.now();
+    const update = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(eased * target).toLocaleString();
+      if (t < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = parseInt(e.target.dataset.target);
+        if (!isNaN(target)) animateCounter(e.target, target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+  // Language chip toggle
+  document.querySelectorAll('.lang-chip:not([style*="dashed"])').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // Smooth nav appearance on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.borderBottomColor = 'rgba(232,168,32,0.25)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(232,168,32,0.15)';
+    }
+  });
+</script>
+</body>
+</html>

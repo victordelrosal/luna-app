@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNA — Investor Deck 2026</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #1B5E35;
+      --green-mid:  #2D8A54;
+      --gold:       #E8A820;
+      --gold-light: #F5C842;
+      --dark:       #0F2417;
+      --darker:     #070E09;
+      --cream:      #FAF8F5;
+      --white:      #FFFFFF;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      height: 100%; overflow: hidden;
+      font-family: var(--font);
+      background: var(--darker);
+      color: var(--white);
+      user-select: none;
+    }
+
+    /* ── SLIDE CONTAINER ── */
+    #deck {
+      width: 100vw; height: 100vh;
+      position: relative; overflow: hidden;
+    }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: stretch;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .slide.active { opacity: 1; pointer-events: all; }
+
+    /* Background photos */
+    .slide-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-size: cover; background-position: center;
+    }
+    .slide-overlay {
+      position: absolute; inset: 0; z-index: 1;
+    }
+    .slide-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      padding: 72px 80px;
+      width: 100%; height: 100%;
+    }
+
+    /* ── EYEBROW ── */
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .eyebrow-white {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      margin-bottom: 20px;
+    }
+
+    /* ── SLIDE 1: COVER ── */
+    #s1 .slide-bg {
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80');
+      background-color: #0F2417;
+    }
+    #s1 .slide-overlay {
+      background: linear-gradient(135deg, rgba(7,14,9,0.92) 40%, rgba(27,94,53,0.7) 100%);
+    }
+    #s1 .slide-content { justify-content: space-between; }
+    .cover-logo {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cover-logo svg { width: 44px; height: 44px; }
+    .cover-logo-text { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+    .cover-logo-text span { color: var(--gold); }
+    .cover-center {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .cover-h1 {
+      font-size: clamp(64px, 8vw, 110px); font-weight: 900;
+      letter-spacing: -4px; line-height: 0.95;
+      color: var(--white);
+    }
+    .cover-h1 em { color: var(--gold); font-style: normal; }
+    .cover-tagline {
+      font-size: clamp(18px, 2vw, 24px); font-weight: 400;
+      color: rgba(255,255,255,0.6); margin-top: 24px;
+      letter-spacing: -0.2px;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .cover-meta { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .cover-investors {
+      display: flex; gap: 16px; align-items: center;
+    }
+    .investor-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      color: rgba(255,255,255,0.25); padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 9999px;
+    }
+
+    /* ── SLIDE 2: STORY ── */
+    #s2 .slide-bg { background: var(--dark); }
+    #s2 .slide-overlay { background: radial-gradient(ellipse at 80% 50%, rgba(27,94,53,0.4) 0%, transparent 70%); }
+    .story-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 800px;
+    }
+    .story-h {
+      font-size: clamp(40px, 5vw, 68px); font-weight: 800;
+      letter-spacing: -2px; line-height: 1.1;
+      margin-bottom: 32px;
+    }
+    .story-h em { color: var(--gold); font-style: normal; }
+    .story-para {
+      font-size: clamp(15px, 1.6vw, 18px); font-weight: 400;
+      color: rgba(255,255,255,0.65); line-height: 1.75;
+      max-width: 680px;
+    }
+    .story-elements {
+      display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap;
+    }
+    .story-element {
+      padding: 10px 20px; border-radius: 9999px;
+      background: rgba(232,168,32,0.12); border: 1px solid rgba(232,168,32,0.25);
+      font-size: 13px; font-weight: 600; color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── SLIDE 3: PROBLEM ── */
+    #s3 .slide-bg {
+      background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80');
+      background-color: #0F2417;
+    }
+    #s3 .slide-overlay {
+      background: linear-gradient(to right, rgba(7,14,9,0.97) 55%, rgba(7,14,9,0.75) 100%);
+    }
+    .problem-slide-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 700px;
+    }
+    .big-statement {
+      font-size: clamp(44px, 5.5vw, 76px); font-weight: 900;
+      letter-spacing: -3px; line-height: 1.0;
+      margin-bottom: 48px;
+    }
+    .big-statement em { color: var(--gold); font-style: normal; }
+    .problem-cards {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .problem-card {
+      display: flex; align-items: center; gap: 20px;
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      transform: translateX(-20px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .problem-card:nth-child(1) { transition-delay: 0.1s; transform: translateX(0); opacity: 1; }
+    .slide.active .problem-card:nth-child(2) { transition-delay: 0.25s; transform: translateX(0); opacity: 1; }
+    .slide.active .problem-card:nth-child(3) { transition-delay: 0.4s; transform: translateX(0); opacity: 1; }
+    .problem-card-num {
+      font-size: 32px; font-weight: 900; color: var(--gold);
+      letter-spacing: -1px; min-width: 80px;
+    }
+    .problem-card-text { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    .problem-card-text strong { color: var(--white); }
+
+    /* ── SLIDE 4: MARKET ── */
+    #s4 .slide-bg { background: var(--darker); }
+    #s4 .slide-overlay { background: radial-gradient(ellipse at 20% 80%, rgba(27,94,53,0.35) 0%, transparent 60%); }
+    .market-layout {
+      flex: 1; display: flex; align-items: center; gap: 80px;
+    }
+    .market-text { flex: 1; }
+    .market-text .big-statement { margin-bottom: 24px; }
+    .market-text p { font-size: 16px; color: rgba(255,255,255,0.55); max-width: 380px; line-height: 1.6; }
+    .market-visual {
+      flex: 1; display: flex; flex-direction: column; gap: 24px;
+    }
+    .market-bar-row {
+      display: flex; flex-direction: column; gap: 6px;
+      transform: translateX(40px); opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .market-bar-row:nth-child(1) { transition-delay: 0.1s; transform: translateX(0); opacity: 1; }
+    .slide.active .market-bar-row:nth-child(2) { transition-delay: 0.25s; transform: translateX(0); opacity: 1; }
+    .slide.active .market-bar-row:nth-child(3) { transition-delay: 0.4s; transform: translateX(0); opacity: 1; }
+    .market-bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);
+    }
+    .market-bar-label span { color: var(--gold); }
+    .market-bar-track {
+      height: 12px; background: rgba(255,255,255,0.06); border-radius: 6px; overflow: hidden;
+    }
+    .market-bar-fill {
+      height: 100%; border-radius: 6px;
+      background: linear-gradient(to right, var(--green), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .slide.active .market-bar-row:nth-child(1) .market-bar-fill { transform: scaleX(1); transition-delay: 0.2s; }
+    .slide.active .market-bar-row:nth-child(2) .market-bar-fill { transform: scaleX(1); transition-delay: 0.35s; }
+    .slide.active .market-bar-row:nth-child(3) .market-bar-fill { transform: scaleX(1); transition-delay: 0.5s; }
+
+    /* ── SLIDE 5: SOLUTION ── */
+    #s5 .slide-bg {
+      background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1920&q=80');
+      background-color: #1B5E35;
+      background-position: right center;
+    }
+    #s5 .slide-overlay {
+      background: linear-gradient(to right, rgba(7,14,9,0.97) 50%, rgba(7,14,9,0.5) 100%);
+    }
+    .solution-slide-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 650px;
+    }
+    .product-pills {
+      display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap;
+    }
+    .product-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 22px; border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: translateY(16px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .product-pill:nth-child(1) { transition-delay: 0.1s; transform: translateY(0); opacity: 1; }
+    .slide.active .product-pill:nth-child(2) { transition-delay: 0.2s; transform: translateY(0); opacity: 1; }
+    .slide.active .product-pill:nth-child(3) { transition-delay: 0.3s; transform: translateY(0); opacity: 1; }
+    .product-pill-icon { font-size: 24px; }
+    .product-pill-name { font-size: 15px; font-weight: 700; color: var(--white); }
+    .product-pill-desc { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+    /* ── SLIDE 6: MODEL ── */
+    #s6 .slide-bg { background: var(--green); }
+    #s6 .slide-overlay { background: linear-gradient(135deg, rgba(7,14,9,0.6) 0%, rgba(7,14,9,0.85) 100%); }
+    .model-layout {
+      flex: 1; display: flex; align-items: center; gap: 80px;
+    }
+    .model-text { max-width: 420px; }
+    .model-streams {
+      flex: 1; display: flex; flex-direction: column; gap: 16px;
+    }
+    .model-stream {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px; border-radius: 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: translateX(32px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .model-stream:nth-child(1) { transition-delay: 0.1s; transform: translateX(0); opacity: 1; }
+    .slide.active .model-stream:nth-child(2) { transition-delay: 0.2s; transform: translateX(0); opacity: 1; }
+    .slide.active .model-stream:nth-child(3) { transition-delay: 0.3s; transform: translateX(0); opacity: 1; }
+    .slide.active .model-stream:nth-child(4) { transition-delay: 0.4s; transform: translateX(0); opacity: 1; }
+    .model-stream-name { font-size: 15px; font-weight: 700; color: var(--white); }
+    .model-stream-desc { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .model-stream-price {
+      font-size: 22px; font-weight: 900; color: var(--gold); letter-spacing: -0.5px;
+    }
+
+    /* ── SLIDE 7: TRACTION ── */
+    #s7 .slide-bg { background: var(--darker); }
+    #s7 .slide-overlay { background: radial-gradient(ellipse at 50% 0%, rgba(232,168,32,0.12) 0%, transparent 60%); }
+    .traction-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+    }
+    .traction-h { margin-bottom: 56px; }
+    .traction-timeline {
+      display: flex; gap: 0; align-items: flex-start;
+      max-width: 960px; width: 100%;
+      position: relative;
+    }
+    .traction-timeline::before {
+      content: '';
+      position: absolute; top: 20px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(to right, transparent, rgba(232,168,32,0.5), transparent);
+    }
+    .traction-point {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      padding: 0 16px;
+      transform: translateY(20px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .traction-point:nth-child(1) { transition-delay: 0.05s; transform: translateY(0); opacity: 1; }
+    .slide.active .traction-point:nth-child(2) { transition-delay: 0.15s; transform: translateY(0); opacity: 1; }
+    .slide.active .traction-point:nth-child(3) { transition-delay: 0.25s; transform: translateY(0); opacity: 1; }
+    .slide.active .traction-point:nth-child(4) { transition-delay: 0.35s; transform: translateY(0); opacity: 1; }
+    .traction-dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(232,168,32,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: var(--gold);
+    }
+    .traction-dot.done { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .traction-date { font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 600; letter-spacing: 1px; }
+    .traction-label { font-size: 13px; font-weight: 600; color: var(--white); text-align: center; line-height: 1.4; }
+    .traction-sub { font-size: 11px; color: rgba(255,255,255,0.4); text-align: center; }
+
+    /* ── SLIDE 8: TEAM ── */
+    #s8 .slide-bg { background: var(--dark); }
+    #s8 .slide-overlay { background: radial-gradient(ellipse at 80% 20%, rgba(232,168,32,0.1) 0%, transparent 50%); }
+    .team-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px;
+    }
+    .team-card {
+      padding: 28px 24px; border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      transform: translateY(24px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .team-card:nth-child(1) { transition-delay: 0.05s; transform: translateY(0); opacity: 1; }
+    .slide.active .team-card:nth-child(2) { transition-delay: 0.15s; transform: translateY(0); opacity: 1; }
+    .slide.active .team-card:nth-child(3) { transition-delay: 0.25s; transform: translateY(0); opacity: 1; }
+    .slide.active .team-card:nth-child(4) { transition-delay: 0.35s; transform: translateY(0); opacity: 1; }
+    .team-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--gold));
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 900; color: var(--dark);
+    }
+    .team-name { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .team-role { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+    .team-bio { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+    /* ── SLIDE 9: ASK ── */
+    #s9 .slide-bg { background: var(--darker); }
+    #s9 .slide-overlay {
+      background: radial-gradient(ellipse at 50% 50%, rgba(27,94,53,0.4) 0%, transparent 70%);
+    }
+    .ask-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+    }
+    .ask-amount {
+      font-size: clamp(80px, 14vw, 180px); font-weight: 900;
+      letter-spacing: -8px; line-height: 1; color: var(--white);
+      margin: 24px 0;
+    }
+    .ask-amount em { color: var(--gold); font-style: normal; }
+    .ask-label { font-size: 20px; color: rgba(255,255,255,0.5); margin-bottom: 48px; }
+    .ask-use {
+      display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; max-width: 760px;
+    }
+    .ask-use-item {
+      flex: 1; min-width: 180px; padding: 24px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      transform: translateY(20px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .ask-use-item:nth-child(1) { transition-delay: 0.1s; transform: translateY(0); opacity: 1; }
+    .slide.active .ask-use-item:nth-child(2) { transition-delay: 0.2s; transform: translateY(0); opacity: 1; }
+    .slide.active .ask-use-item:nth-child(3) { transition-delay: 0.3s; transform: translateY(0); opacity: 1; }
+    .ask-use-pct { font-size: 32px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+    .ask-use-name { font-size: 14px; font-weight: 600; color: var(--white); }
+    .ask-use-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+    /* ── SLIDE 10: PITCH INVESTORS ── */
+    #s10 .slide-bg { background: var(--green); }
+    #s10 .slide-overlay { background: linear-gradient(135deg, rgba(7,14,9,0.8) 0%, rgba(7,14,9,0.5) 100%); }
+    .pitch-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 800px;
+    }
+    .investor-cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px;
+    }
+    .investor-card {
+      padding: 22px 24px; border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: scale(0.95); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .slide.active .investor-card:nth-child(1) { transition-delay: 0.1s; transform: scale(1); opacity: 1; }
+    .slide.active .investor-card:nth-child(2) { transition-delay: 0.2s; transform: scale(1); opacity: 1; }
+    .slide.active .investor-card:nth-child(3) { transition-delay: 0.3s; transform: scale(1); opacity: 1; }
+    .slide.active .investor-card:nth-child(4) { transition-delay: 0.4s; transform: scale(1); opacity: 1; }
+    .investor-name { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .investor-why { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* ── SLIDE 11: LESSONS ── */
+    #s11 .slide-bg {
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80');
+      background-color: #0F2417;
+    }
+    #s11 .slide-overlay {
+      background: linear-gradient(to right, rgba(7,14,9,0.97) 60%, rgba(7,14,9,0.75));
+    }
+    .lessons-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 780px;
+    }
+    .lessons-list {
+      display: flex; flex-direction: column; gap: 16px;
+      margin-top: 36px; list-style: none;
+    }
+    .lessons-list li {
+      display: flex; gap: 16px; align-items: flex-start;
+      transform: translateX(-24px); opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .slide.active .lessons-list li:nth-child(1) { transition-delay: 0.05s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(2) { transition-delay: 0.12s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(3) { transition-delay: 0.19s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(4) { transition-delay: 0.26s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(5) { transition-delay: 0.33s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(6) { transition-delay: 0.40s; transform: translateX(0); opacity: 1; }
+    .slide.active .lessons-list li:nth-child(7) { transition-delay: 0.47s; transform: translateX(0); opacity: 1; }
+    .lesson-bullet {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: rgba(232,168,32,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: var(--gold);
+      margin-top: 1px;
+    }
+    .lesson-text { font-size: clamp(14px, 1.4vw, 16px); color: rgba(255,255,255,0.75); line-height: 1.55; }
+    .lesson-text strong { color: var(--white); }
+
+    /* ── NAV CONTROLS ── */
+    #controls {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 24px; z-index: 200;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 24px; border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ctrl-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.18); transform: scale(1.1); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    #dots { display: flex; gap: 6px; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.25); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active { background: var(--gold); width: 20px; border-radius: 3px; }
+    #slide-count { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 600; min-width: 40px; text-align: center; }
+
+    /* Deck branding corner */
+    .deck-brand {
+      position: fixed; top: 24px; left: 32px; z-index: 200;
+      display: flex; align-items: center; gap: 10px;
+      pointer-events: none;
+    }
+    .deck-brand-text {
+      font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.85);
+      letter-spacing: -0.5px;
+    }
+    .deck-brand-text span { color: var(--gold); }
+    .back-link {
+      position: fixed; top: 24px; right: 32px; z-index: 200;
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.35);
+      text-decoration: none; letter-spacing: 0.3px;
+      padding: 8px 16px; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9999px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); border-color: rgba(232,168,32,0.4); }
+
+    @media (max-width: 768px) {
+      .slide-content { padding: 56px 28px 100px; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .market-layout { flex-direction: column; gap: 40px; }
+      .model-layout { flex-direction: column; gap: 32px; }
+      .investor-cards { grid-template-columns: 1fr; }
+      .cover-h1 { font-size: 52px; }
+      .ask-amount { font-size: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BRAND CORNER -->
+<div class="deck-brand">
+  <svg width="28" height="28" viewBox="0 0 32 32">
+    <circle cx="14" cy="16" r="9" fill="#E8A820"/>
+    <circle cx="18.5" cy="12.5" r="7.2" fill="#070E09"/>
+  </svg>
+  <span class="deck-brand-text">LU<span>NA</span></span>
+</div>
+<a href="index.html" class="back-link">← Back to site</a>
+
+<div id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide active" id="s1">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="cover-logo">
+        <svg width="44" height="44" viewBox="0 0 32 32">
+          <circle cx="14" cy="16" r="9" fill="#E8A820"/>
+          <circle cx="18.5" cy="12.5" r="7.2" fill="#070E09"/>
+        </svg>
+        <span class="cover-logo-text">LU<span>NA</span></span>
+      </div>
+      <div class="cover-center">
+        <h1 class="cover-h1">Commerce<br><em>Without</em><br>Barriers.</h1>
+        <p class="cover-tagline">Voice-first platform for visually impaired artisanal vendors — Guatemala</p>
+      </div>
+      <div class="cover-bottom">
+        <span class="cover-meta">Seed Round 2026 · Confidential</span>
+        <div class="cover-investors">
+          <span class="investor-tag">YCombinator</span>
+          <span class="investor-tag">Techstars</span>
+          <span class="investor-tag">Dogpatch Labs</span>
+          <span class="investor-tag">BlackRock Capital</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: STORY -->
+  <div class="slide" id="s2">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">The Story That Started It All</p>
+      <div class="story-layout">
+        <h2 class="story-h">In the volcanic<br>highlands of <em>Antigua</em>,<br>a blind artisan had<br>no tools for her talent.</h2>
+        <p class="story-para">Rosario pressed extraordinary olive oil from trees she cultivated on volcanic slopes — while an accordion player drew customers and her guide dog Paz nudged each one closer. Her sales were exceptional. Her tools were nonexistent. Every evening she counted coins by touch, estimating what she had earned. LUNA was built to change that.</p>
+        <div class="story-elements">
+          <span class="story-element">🇬🇹 Guatemala</span>
+          <span class="story-element">🫚 Olive Oil</span>
+          <span class="story-element">🦮 Guide Dog</span>
+          <span class="story-element">🪗 Accordion</span>
+          <span class="story-element">🌋 Volcanic Highlands</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: PROBLEM -->
+  <div class="slide" id="s3">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">The Problem</p>
+      <div class="problem-slide-layout">
+        <h2 class="big-statement">Digital commerce<br><em>wasn't built</em><br>for everyone.</h2>
+        <div class="problem-cards">
+          <div class="problem-card">
+            <div class="problem-card-num">15K</div>
+            <div class="problem-card-text"><strong>Visually impaired artisanal vendors</strong> in Guatemala's highland informal markets — with zero accessible POS options.</div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-card-num">23%</div>
+            <div class="problem-card-text"><strong>Average revenue lost</strong> to pricing errors, cash fraud, and inability to accept card or QR payments.</div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-card-num">0</div>
+            <div class="problem-card-text"><strong>Commerce tools available</strong> in K'iche', Kaqchikel, or Mam — spoken by 40% of highland vendors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: MARKET -->
+  <div class="slide" id="s4">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Market Opportunity</p>
+      <div class="market-layout">
+        <div class="market-text">
+          <h2 class="big-statement"><em>Q340M</em><br>addressable<br>market.</h2>
+          <p>Informal market transactions in Guatemala's highland departments — a sector representing 70% of the national economy, growing at 8% annually.</p>
+        </div>
+        <div class="market-visual">
+          <div class="market-bar-row">
+            <div class="market-bar-label">
+              <span>TAM — Informal Market Total</span>
+              <span>Q340M / yr</span>
+            </div>
+            <div class="market-bar-track">
+              <div class="market-bar-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="market-bar-row">
+            <div class="market-bar-label">
+              <span>SAM — Visually Impaired Vendor Segment</span>
+              <span>Q85M / yr</span>
+            </div>
+            <div class="market-bar-track">
+              <div class="market-bar-fill" style="width:25%"></div>
+            </div>
+          </div>
+          <div class="market-bar-row">
+            <div class="market-bar-label">
+              <span>SOM — Year 3 Target (5,000 vendors)</span>
+              <span>Q28M / yr</span>
+            </div>
+            <div class="market-bar-track">
+              <div class="market-bar-fill" style="width:8.2%"></div>
+            </div>
+          </div>
+          <div style="padding:24px 0; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 8px;">
+            <div style="font-size:11px; color:rgba(255,255,255,0.3); font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Expansion Markets</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <span style="padding:6px 14px; background:rgba(255,255,255,0.06); border-radius:9999px; font-size:12px; color:rgba(255,255,255,0.5);">Honduras</span>
+              <span style="padding:6px 14px; background:rgba(255,255,255,0.06); border-radius:9999px; font-size:12px; color:rgba(255,255,255,0.5);">El Salvador</span>
+              <span style="padding:6px 14px; background:rgba(255,255,255,0.06); border-radius:9999px; font-size:12px; color:rgba(255,255,255,0.5);">Bolivia</span>
+              <span style="padding:6px 14px; background:rgba(255,255,255,0.06); border-radius:9999px; font-size:12px; color:rgba(255,255,255,0.5);">Peru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: SOLUTION -->
+  <div class="slide" id="s5">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">The Solution</p>
+      <div class="solution-slide-layout">
+        <h2 class="big-statement">Speak to sell.<br>Tap to collect.<br><em>Hear your day.</em></h2>
+        <p style="font-size:16px; color:rgba(255,255,255,0.55); max-width:520px; line-height:1.6; margin-bottom: 8px;">LUNA is the first end-to-end commerce platform designed without a screen. Every interaction is voice-first, every confirmation is tactile, every report is audio.</p>
+        <div class="product-pills">
+          <div class="product-pill">
+            <div class="product-pill-icon">🎙️</div>
+            <div>
+              <div class="product-pill-name">LUNA App</div>
+              <div class="product-pill-desc">Voice commerce · 4 languages · iOS &amp; Android</div>
+            </div>
+          </div>
+          <div class="product-pill">
+            <div class="product-pill-icon">☀️</div>
+            <div>
+              <div class="product-pill-name">LUNA Tap</div>
+              <div class="product-pill-desc">Solar NFC terminal · tactile · $35 mfg cost</div>
+            </div>
+          </div>
+          <div class="product-pill">
+            <div class="product-pill-icon">📊</div>
+            <div>
+              <div class="product-pill-name">LUNA Insights</div>
+              <div class="product-pill-desc">Cooperative analytics · NGO dashboard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: BUSINESS MODEL -->
+  <div class="slide" id="s6">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow-white">Business Model</p>
+      <div class="model-layout">
+        <div class="model-text">
+          <h2 class="big-statement" style="font-size:clamp(40px,4.5vw,64px);">Revenue from<br><em>four</em><br>streams.</h2>
+          <p style="font-size:15px; color:rgba(255,255,255,0.5); margin-top:16px; line-height:1.6;">B2B2C model: cooperatives and NGOs distribute LUNA to their vendor networks. Unit economics are strong and improve with scale.</p>
+        </div>
+        <div class="model-streams">
+          <div class="model-stream">
+            <div>
+              <div class="model-stream-name">LUNA Tap Device</div>
+              <div class="model-stream-desc">One-time hardware sale</div>
+            </div>
+            <div class="model-stream-price">Q180</div>
+          </div>
+          <div class="model-stream">
+            <div>
+              <div class="model-stream-name">Pro Subscription</div>
+              <div class="model-stream-desc">Analytics + reports + multi-language</div>
+            </div>
+            <div class="model-stream-price">Q25/mo</div>
+          </div>
+          <div class="model-stream">
+            <div>
+              <div class="model-stream-name">B2B2C Licensing</div>
+              <div class="model-stream-desc">Per-vendor cooperative pricing</div>
+            </div>
+            <div class="model-stream-price">Q15/mo</div>
+          </div>
+          <div class="model-stream">
+            <div>
+              <div class="model-stream-name">Payment Processing</div>
+              <div class="model-stream-desc">1.4% per transaction via LUNA Tap</div>
+            </div>
+            <div class="model-stream-price">1.4%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: TRACTION -->
+  <div class="slide" id="s7">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow-white" style="text-align:center">Roadmap</p>
+      <div class="traction-layout">
+        <h2 class="big-statement traction-h" style="font-size:clamp(36px,4vw,56px)">From <em>pilot</em> to platform.</h2>
+        <div class="traction-timeline">
+          <div class="traction-point">
+            <div class="traction-dot done">✓</div>
+            <div class="traction-date">Q1 2026</div>
+            <div class="traction-label">Pilot Launch</div>
+            <div class="traction-sub">40 vendors · Antigua</div>
+          </div>
+          <div class="traction-point">
+            <div class="traction-dot done">✓</div>
+            <div class="traction-date">Q2 2026</div>
+            <div class="traction-label">Series Seed</div>
+            <div class="traction-sub">$1.2M raise · now open</div>
+          </div>
+          <div class="traction-point">
+            <div class="traction-dot">3</div>
+            <div class="traction-date">Q4 2026</div>
+            <div class="traction-label">500 Vendors</div>
+            <div class="traction-sub">3 departments · K'iche'</div>
+          </div>
+          <div class="traction-point">
+            <div class="traction-dot">4</div>
+            <div class="traction-date">2027</div>
+            <div class="traction-label">5,000 Vendors</div>
+            <div class="traction-sub">National + Honduras pilot</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: TEAM -->
+  <div class="slide" id="s8">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">The Team</p>
+      <h2 class="big-statement" style="font-size:clamp(36px,4vw,56px)">Built by people<br>who <em>understand</em> the problem.</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">AM</div>
+          <div class="team-name">Ana Morales</div>
+          <div class="team-role">CEO &amp; Co-founder</div>
+          <div class="team-bio">Former director at FUNDEA. Born in Quiché. Visual impairment advocate for 12 years.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">JC</div>
+          <div class="team-name">José Cux</div>
+          <div class="team-role">CTO &amp; Co-founder</div>
+          <div class="team-bio">React Native architect. Built 3 fintech apps in LATAM. K'iche' native speaker.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">RV</div>
+          <div class="team-name">Rosa Velásquez</div>
+          <div class="team-role">Head of Linguistics</div>
+          <div class="team-bio">Academia de Lenguas Mayas researcher. NLP specialist for low-resource indigenous languages.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">PB</div>
+          <div class="team-name">Pedro Batz</div>
+          <div class="team-role">Head of Partnerships</div>
+          <div class="team-bio">Former Visanet Guatemala BD lead. NGO network across 14 highland cooperatives.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: THE ASK -->
+  <div class="slide" id="s9">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow-white" style="text-align:center">The Ask</p>
+      <div class="ask-layout">
+        <p style="font-size:16px; color:rgba(255,255,255,0.45); letter-spacing:1px; text-transform:uppercase; font-weight:600;">Raising</p>
+        <div class="ask-amount">$<em>1.2</em>M</div>
+        <p class="ask-label">Seed Round · 18-month runway</p>
+        <div class="ask-use">
+          <div class="ask-use-item">
+            <div class="ask-use-pct">40%</div>
+            <div class="ask-use-name">Product &amp; Engineering</div>
+            <div class="ask-use-desc">App development, LUNA Tap hardware production, AI voice models</div>
+          </div>
+          <div class="ask-use-item">
+            <div class="ask-use-pct">35%</div>
+            <div class="ask-use-name">Market Expansion</div>
+            <div class="ask-use-desc">Vendor onboarding, cooperative partnerships, field team in 3 departments</div>
+          </div>
+          <div class="ask-use-item">
+            <div class="ask-use-pct">25%</div>
+            <div class="ask-use-name">Operations &amp; Compliance</div>
+            <div class="ask-use-desc">Regulatory, payment processor licensing, customer support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: WHY EACH INVESTOR -->
+  <div class="slide" id="s10">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Why Partner With Us</p>
+      <h2 class="big-statement" style="font-size:clamp(36px,4vw,56px); max-width:600px">This is the kind of company<br>you <em>want</em> in your portfolio.</h2>
+      <div class="investor-cards">
+        <div class="investor-card">
+          <div class="investor-name">Y Combinator</div>
+          <div class="investor-why">Deep user research, a burning problem, and a founding team with insider knowledge of the market. Classic YC DNA.</div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-name">Techstars</div>
+          <div class="investor-why">Social impact with real unit economics. LUNA is proof that inclusion and profitability are not in tension.</div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-name">Dogpatch Labs</div>
+          <div class="investor-why">Emerging market fintech with a tech moat in voice AI and indigenous NLP — a category that's still wide open.</div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-name">BlackRock Capital</div>
+          <div class="investor-why">Strong ESG credentials, measurable impact on financial inclusion, and a $340M TAM growing at 8% annually.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: LESSONS LEARNED -->
+  <div class="slide" id="s11">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Lessons Learned</p>
+      <div class="lessons-layout">
+        <h2 class="big-statement" style="font-size:clamp(36px,4vw,56px);">What this process<br><em>taught us</em>.</h2>
+        <ul class="lessons-list">
+          <li>
+            <div class="lesson-bullet">1</div>
+            <div class="lesson-text"><strong>Every product starts with a story.</strong> The five parameters — a country, a fruit, an animal, an action, a surprise — unlocked a real and urgent problem no one had thought to name.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">2</div>
+            <div class="lesson-text"><strong>Constraints are generative.</strong> Limiting inputs (5 story elements) forced specificity, and specificity forced a real insight: accessibility gaps in informal commerce are systematic, not incidental.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">3</div>
+            <div class="lesson-text"><strong>The "obvious" user is rarely the neglected one.</strong> Fintech assumes a sighted, literate, Spanish-speaking user. That assumption excludes millions who are actively trading.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">4</div>
+            <div class="lesson-text"><strong>Design for extremes, benefit the mainstream.</strong> A voice-first, no-screen interface built for visual impairment is also better for any vendor in a noisy, hands-occupied market environment.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">5</div>
+            <div class="lesson-text"><strong>Language is infrastructure.</strong> Building indigenous language support is not a feature — it is the foundation of trust and adoption. Ignore it and you haven't built for the community; you've built past it.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">6</div>
+            <div class="lesson-text"><strong>Hardware solves what software cannot.</strong> The LUNA Tap terminal emerged because no software layer can make a visual touchscreen accessible. Sometimes the right answer is physical.</div>
+          </li>
+          <li>
+            <div class="lesson-bullet">7</div>
+            <div class="lesson-text"><strong>The best pitches are grounded in human truth.</strong> Rosario, Paz, the accordion, the volcanic ash — investors do not fund spreadsheets. They fund stories that are also true.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #deck -->
+
+<!-- CONTROLS -->
+<div id="controls">
+  <button class="ctrl-btn" id="prev" title="Previous (←)">&#8592;</button>
+  <div id="dots"></div>
+  <span id="slide-count">1 / 11</span>
+  <button class="ctrl-btn" id="next" title="Next (→)">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const countEl = document.getElementById('slide-count');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, slides.length - 1));
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    countEl.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ')  { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'Home')       { e.preventDefault(); goTo(0); }
+    if (e.key === 'End')        { e.preventDefault(); goTo(slides.length - 1); }
+  });
+
+  // Touch/swipe support
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) goTo(dx < 0 ? current + 1 : current - 1);
+    touchX = null;
+  });
+</script>
+</body>
+</html>
